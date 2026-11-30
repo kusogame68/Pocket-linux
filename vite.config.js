@@ -6,10 +6,9 @@ function moveOutputPlugin(){
         enforce: "post",
         apply: "build",
         generateBundle(options, bundle){
-            for (const fileName in bundle){
-                if (fileName.startsWith("pages/"))
-                    bundle[fileName].fileName = fileName.slice("pages/".length);
-            }
+            Object.keys(bundle).forEach(fileName => {
+                if (fileName.startsWith("pages/")) bundle[fileName].fileName = fileName.slice("pages/".length);
+            });
         },
     };
 }
