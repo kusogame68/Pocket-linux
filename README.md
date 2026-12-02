@@ -43,30 +43,62 @@ cd Pocket-linux
 ### 2. Prerequisites
 
 * **Node.js 24.18.0**
+* **pnpm**
 
-If you use nvm:
+This project uses [fnm](https://github.com/Schniz/fnm) to manage Node.js and [Corepack](https://github.com/nodejs/corepack) to provide the exact pnpm version.
+
+#### One-time setup per machine
+
+**1. Install fnm**
 
 ```bash
-# macOS / Linux
-nvm install
-nvm use
-
 # Windows (PowerShell)
-nvm install (Get-Content .nvmrc)
-nvm use (Get-Content .nvmrc)
+winget install Schniz.fnm
+
+# macOS
+brew install fnm
+
+# Linux
+curl -fsSL https://fnm.vercel.app/install | bash
+```
+
+**2. Let fnm switch Node.js automatically when you `cd` into the project**
+
+Add one line to your shell profile, then restart the terminal:
+
+```bash
+# Windows (PowerShell)
+fnm env --use-on-cd --shell powershell | Out-String | Invoke-Expression
+
+# macOS
+eval "$(fnm env --use-on-cd --shell zsh)"
+
+# Linux
+eval "$(fnm env --use-on-cd --shell bash)"
+```
+
+**3. Install Node.js and enable pnpm**
+
+Run inside the project folder:
+
+```bash
+fnm i
+corepack enable
 ```
 
 ### 3. Install Dependencies
 
 ```bash
-npm ci
+pnpm ci
 ```
 
 ### 4. Run
 
 ```bash
-npm run dev
+pnpm run dev
 ```
+
+To deploy to GitHub Pages, use `pnpm run deploy` (plain `pnpm deploy` is a different built-in pnpm command).
 
 Booting takes about 30 ~ 60 seconds. When `localhost login:` appears, log in as `root` (no password).
 
@@ -104,13 +136,14 @@ Pocket-linux/
 │   │
 │   └── pocket-linux.png
 │
+├── .gitattributes
 ├── .gitignore
-├── .npmrc
-├── .nvmrc
+├── .node-version
 ├── main.js
 ├── vite.config.js
 ├── package.json
-└── package-lock.json
+├── pnpm-lock.yaml
+└── pnpm-workspace.yaml
 ```
 
 ---
