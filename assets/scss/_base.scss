@@ -1,3 +1,17 @@
+@use "variables" as *;
+
 *, *::before, *::after{
     box-sizing: border-box;
+}
+
+body{
+    font-family: $font-family;
+    color: $text-color;
+}
+
+button, input{
+    font: inherit;
+    color: inherit;
+    line-height: $line-height-base;
+    cursor: pointer;
 }

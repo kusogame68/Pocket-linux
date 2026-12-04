@@ -4,19 +4,35 @@
     width: 100%;
     max-width: 1320px;
     margin: 0 auto;
-    padding-left: $spacing-s;
-    padding-right: $spacing-s;
+    padding-left: $spacing-2;
+    padding-right: $spacing-2;
 }
 
 @media (max-width: 767px){
     .container{
-        padding-left: $spacing-s * 0.5;
-        padding-right: $spacing-s * 0.5;
+        padding-left: $spacing-2 * 0.5;
+        padding-right: $spacing-2 * 0.5;
     }
 }
 
 .lh-base{
     line-height: $line-height-base;
+}
+
+.position-absolute{
+    position: absolute;
+}
+
+.position-fixed{
+    position: fixed;
+}
+
+.z-1{
+    z-index: 1;
+}
+
+.flex-column{
+    flex-direction: column;
 }
 
 .d-flex{
@@ -41,4 +57,74 @@
 
 .bg-color{
     background: $bg-color;
+}
+
+.gap-1{
+    gap: $spacing-1;
+}
+
+.gap-2{
+    gap: $spacing-2;
+}
+
+.gap-3{
+    gap: $spacing-3;
+}
+
+.p-3{
+    padding: $spacing-3;
+}
+
+.p-5{
+    padding: $spacing-5;
+}
+
+.py-1{
+    padding-top: $spacing-1;
+    padding-bottom: $spacing-1;
+}
+
+.px-3{
+    padding-left: $spacing-3;
+    padding-right: $spacing-3;
+}
+
+.rounded-1{
+    border-radius: $radius-sm;
+}
+
+.rounded-2{
+    border-radius: $radius-md;
+}
+
+.visually-hidden{
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+@media (max-width: 767px){
+    .flex-md-column{
+        flex-direction: column;
+    }
+
+    .gap-md-1{
+        gap: $spacing-1;
+    }
+
+    .p-md-3{
+        padding: $spacing-3;
+    }
+
+    .px-md-2{
+        padding-left: $spacing-2;
+        padding-right: $spacing-2;
+    }
+
+    .text-md-sm{
+        font-size: .875rem;
+    }
 }

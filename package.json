@@ -2,7 +2,7 @@
     "name": "pocket-linux",
     "private": true,
     "version": "1.0.0",
-    "description": "Lightweight Linux CLI running in the browser (v86 + xterm.js) for practicing commands without a VM.",
+    "description": "Practice Linux commands online. A real Alpine Linux terminal boots right in your browser with v86 and xterm.js. No install, no VM.",
     "author": "Johnson",
     "type": "module",
     "engines": {
@@ -12,7 +12,7 @@
         "dev": "vite",
         "build": "vite build",
         "preview": "vite preview",
-        "deploy": "vite build && gh-pages -d dist"
+        "deploy": "vite build && gh-pages -d dist --remove \"{**/*,**/.*}\""
     },
     "devDependencies": {
         "gh-pages": "6.3.0",

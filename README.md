@@ -17,6 +17,7 @@ Running a VM on my computer is sometimes so slow that it barely even starts. For
 * **No Install, No VM:** Open the page and a real Alpine Linux boots inside the browser.
 * **Pure Frontend:** Everything runs on the client.
 * **Reset on Refresh:** Reloading the page resets the whole system.
+* **Cookie Consent:** Accept / reject / settings banner; analytics only loads after the visitor opts in.
 
 ---
 
@@ -113,10 +114,12 @@ Pocket-linux/
 │   │   └── favicon.svg
 │   │
 │   ├── js/
+│   │   ├── consent.js
 │   │   └── console.js
 │   │
 │   └── scss/
 │       ├── _base.scss
+│       ├── _button.scss
 │       ├── _index.scss
 │       ├── _reset.scss
 │       ├── _utils.scss
@@ -134,8 +137,10 @@ Pocket-linux/
 │   ├── images/
 │   │   └── alpine.iso
 │   │
-│   └── pocket-linux.png
+│   ├── pocket-linux.png
+│   └── sitemap.xml
 │
+├── .env.production
 ├── .gitattributes
 ├── .gitignore
 ├── .node-version

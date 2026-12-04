@@ -3,25 +3,53 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Pocket-linux</title>
-    <meta name="description" content="Lightweight Linux CLI running in the browser (v86 + xterm.js) for practicing commands without a VM.">
+    <title>Pocket-linux - Online Linux terminal in Your browser</title>
+    <meta name="description" content="Practice Linux commands online. A real Alpine Linux terminal boots right in your browser with v86 and xterm.js. No install, no VM.">
     <meta name="author" content="Johnson">
     <meta name="theme-color" content="#000000">
     <meta name="color-scheme" content="dark">
-    <meta property="og:title" content="Pocket-linux">
-    <meta property="og:description" content="Lightweight Linux CLI running in the browser (v86 + xterm.js) for practicing commands without a VM.">
+    <meta name="google-site-verification" content="5W_dEpZ4v-XTjRNmIand-HGsrBkMBqMLBl2n-kKV_fs"/>
+    <meta property="og:title" content="Pocket-linux - Online Linux terminal in Your browser">
+    <meta property="og:site_name" content="Pocket-linux">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:description" content="Practice Linux commands online. A real Alpine Linux terminal boots right in your browser with v86 and xterm.js. No install, no VM.">
     <meta property="og:url" content="https://kusogame68.github.io/Pocket-linux/">
     <meta property="og:type" content="website">
     <meta property="og:image" content="https://kusogame68.github.io/Pocket-linux/pocket-linux.png">
     <meta name="twitter:card" content="summary_large_image">
     <link rel="icon" type="image/svg+xml" href="/assets/icon/favicon.svg"/>
+    <link rel="canonical" href="https://kusogame68.github.io/Pocket-linux/">
 </head>
 <body>
     <div class="bg-color lh-base min-vh-100 d-flex justify-content-center align-items-center">
-        <h1 class="d-none">Pocket-linux</h1>
+        <h1 class="visually-hidden position-absolute">Pocket-linux - Online Linux terminal</h1>
         <div class="container">
             <div class="console bg-color"></div>
         </div>
+    </div>
+
+    <div class="js-consent consent position-fixed z-1 p-5 p-md-3 rounded-2 text-md-sm d-none" role="region" aria-label="Cookie consent">
+        <div class="js-consent-main d-flex flex-md-column align-items-center gap-3">
+            <p class="consent-text">This site uses Google Analytics cookies to count visits and see how the site is used.</p>
+            <div class="d-flex align-items-center gap-2 gap-md-1">
+                <button type="button" class="consent-btn rounded-1 py-1 px-3 px-md-2" data-consent="setting">Cookie settings</button>
+                <button type="button" class="consent-btn rounded-1 py-1 px-3 px-md-2" data-consent="denied">Reject</button>
+                <button type="button" class="consent-btn rounded-1 py-1 px-3 px-md-2" data-consent="granted">Accept</button>
+            </div>
+        </div>
+
+        <div class="js-consent-panel d-flex flex-md-column align-items-center gap-3 d-none">
+            <div class="consent-text d-flex flex-column gap-1">
+                <p>Choose which cookies to allow:</p>
+                <label class="d-flex align-items-center gap-1">
+                    <input class="js-consent-analytics" type="checkbox">
+                    Analytics cookies (Google Analytics)
+                </label>
+            </div>
+            <button type="button" class="consent-btn rounded-1 py-1 px-3 px-md-2" data-consent="save">Save settings</button>
+        </div>
+
+        <button type="button" class="consent-close icon-btn rounded-1" data-consent="denied" aria-label="Close and reject">&times;</button>
     </div>
     <script type="module" src="/main.js"></script>
 </body>
