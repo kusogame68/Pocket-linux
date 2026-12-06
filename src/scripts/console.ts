@@ -3,7 +3,7 @@ import v86WasmUrl from "v86/build/v86.wasm?url";
 import {Terminal} from "@xterm/xterm";
 import {FitAddon} from "@xterm/addon-fit";
 
-const BASE = import.meta.env.BASE_URL;
+const baseURL = import.meta.env.BASE_URL;
 
 const term = new Terminal({
     cursorBlink: true,
@@ -14,7 +14,9 @@ const term = new Terminal({
 const fitAddon = new FitAddon();
 term.loadAddon(fitAddon);
 
-term.open(document.querySelector(".console"));
+const consoleEl = document.querySelector<HTMLElement>(".console");
+if (!consoleEl) throw new Error("Can't find .console element.");
+term.open(consoleEl);
 fitAddon.fit();
 window.addEventListener("resize", () => fitAddon.fit());
 
@@ -24,9 +26,9 @@ const emulator = new V86({
     wasm_path: v86WasmUrl,
     memory_size: 128 * 1024 * 1024,
     vga_memory_size: 8 * 1024 * 1024,
-    bios: {url: `${BASE}bios/seabios.bin`},
-    vga_bios: {url: `${BASE}bios/vgabios.bin`},
-    cdrom: {url: `${BASE}images/alpine.iso`},
+    bios: {url: `${baseURL}bios/seabios.bin`},
+    vga_bios: {url: `${baseURL}bios/vgabios.bin`},
+    cdrom: {url: `${baseURL}images/alpine.iso`},
     disable_keyboard: true,
     disable_mouse: true,
     autostart: true,
@@ -41,7 +43,7 @@ emulator.add_listener("download-progress", e => {
     term.write(`\r[${e.file_index + 1}/${e.file_count}] ${e.file_name} ${percent}%`);
 });
 
-emulator.add_listener("emulator-started", () => 
+emulator.add_listener("emulator-started", () =>
     term.writeln("\r\nBooting up, takes about 30 ~ 60 seconds...\r\n"));
 
 emulator.add_listener("serial0-output-byte", byte => term.write(new Uint8Array([byte])));

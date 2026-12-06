@@ -10,8 +10,8 @@
 
 @media (max-width: 767px){
     .container{
-        padding-left: $spacing-2 * 0.5;
-        padding-right: $spacing-2 * 0.5;
+        padding-left: $spacing-2 * .5;
+        padding-right: $spacing-2 * .5;
     }
 }
 
@@ -56,7 +56,7 @@
 }
 
 .bg-color{
-    background: $bg-color;
+    background-color: $bg-color;
 }
 
 .gap-1{

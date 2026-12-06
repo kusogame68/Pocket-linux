@@ -27,6 +27,8 @@ Running a VM on my computer is sometimes so slow that it barely even starts. For
 * **xterm.js**
 * **Alpine Linux 3.24**
 * **SeaBIOS**
+* **TypeScript**
+* **ESLint**
 * **Vite**
 * **Sass**
 
@@ -99,8 +101,6 @@ pnpm ci
 pnpm run dev
 ```
 
-To deploy to GitHub Pages, use `pnpm run deploy` (plain `pnpm deploy` is a different built-in pnpm command).
-
 Booting takes about 30 ~ 60 seconds. When `localhost login:` appears, log in as `root` (no password).
 
 ---
@@ -109,23 +109,6 @@ Booting takes about 30 ~ 60 seconds. When `localhost login:` appears, log in as 
 
 ```
 Pocket-linux/
-├── assets/
-│   ├── icon/
-│   │   └── favicon.svg
-│   │
-│   ├── js/
-│   │   ├── consent.js
-│   │   └── console.js
-│   │
-│   └── scss/
-│       ├── _base.scss
-│       ├── _button.scss
-│       ├── _index.scss
-│       ├── _reset.scss
-│       ├── _utils.scss
-│       ├── _variables.scss
-│       └── all.scss
-│
 ├── pages/
 │   └── index.html
 │
@@ -137,18 +120,39 @@ Pocket-linux/
 │   ├── images/
 │   │   └── alpine.iso
 │   │
+│   ├── favicon.svg
 │   ├── pocket-linux.png
 │   └── sitemap.xml
+│
+├── src/
+│   ├── scripts/
+│   │   ├── consent.ts
+│   │   └── console.ts
+│   │
+│   ├── styles/
+│   │   ├── _base.scss
+│   │   ├── _button.scss
+│   │   ├── _index.scss
+│   │   ├── _reset.scss
+│   │   ├── _utils.scss
+│   │   ├── _variables.scss
+│   │   └── all.scss
+│   │
+│   └── main.ts
 │
 ├── .env.production
 ├── .gitattributes
 ├── .gitignore
 ├── .node-version
-├── main.js
-├── vite.config.js
+├── eslint.config.ts
 ├── package.json
 ├── pnpm-lock.yaml
-└── pnpm-workspace.yaml
+├── pnpm-workspace.yaml
+├── tsconfig.json
+├── tsconfig.app.json
+├── tsconfig.base.json
+├── tsconfig.node.json
+└── vite.config.ts
 ```
 
 ---
@@ -170,7 +174,7 @@ xterm.js  ---- UTF-8 bytes ---->  v86 serial port (ttyS0)
 
 v86 emulates a 32-bit x86 PC in WebAssembly and boots Alpine from the ISO.
 Alpine's virt ISO enables the serial console by default, so its shell runs on `ttyS0`.
-`console.js` forwards every byte from the serial port to xterm.js, and every key typed in xterm.js back to the serial port.
+`console.ts` forwards every byte from the serial port to xterm.js, and every key typed in xterm.js back to the serial port.
 
 ---
 
