@@ -1,23 +1,23 @@
 @use "variables" as *;
 
-[class *= "btn"]{
+[class*="btn"] {
     padding: 0;
     border: 0;
     background-color: transparent;
 }
 
-.icon-btn{
+.icon-btn {
     width: 32px;
     height: 32px;
     line-height: 1;
 }
 
-.consent-btn{
+.consent-btn {
     border: 1px solid $border-color;
-    transition: background-color .3s ease;
+    transition: background-color 0.3s ease;
 
-    @media (hover: hover){
-        &:hover{
+    @media (hover: hover) {
+        &:hover {
             background-color: $border-color;
         }
     }

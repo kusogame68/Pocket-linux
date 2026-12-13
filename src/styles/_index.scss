@@ -1,10 +1,10 @@
 @use "variables" as *;
 
-.console{
+.console {
     border: 5px solid $border-color;
 }
 
-.consent{
+.consent {
     left: $spacing-3;
     right: $spacing-3;
     bottom: $spacing-3;
@@ -13,23 +13,23 @@
     border: 1px solid $border-color;
     background-color: $bg-color;
 
-    .consent-text{
+    .consent-text {
         flex: 1;
     }
 
-    .consent-close{
+    .consent-close {
         position: absolute;
         top: $spacing-1;
         right: $spacing-1;
     }
 }
 
-@media (max-width: 767px){
-    .console{
+@media (max-width: 767px) {
+    .console {
         border-width: 2px;
     }
 
-    .consent .consent-text{
+    .consent .consent-text {
         padding-right: $spacing-4;
     }
 }

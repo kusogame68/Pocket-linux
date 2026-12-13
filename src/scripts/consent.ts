@@ -14,10 +14,12 @@ if (!consentBox || !consentMain || !consentPanel || !analyticsCheck)
 const loadGA = (): void => {
     window.dataLayer = window.dataLayer || [];
     // gtag.js only accepts the real `arguments` object, so `...args` won't work here.
-    // eslint-disable-next-line prefer-rest-params
-    window.gtag = function(): void{window.dataLayer.push(arguments)};
+    window.gtag = function (): void {
+        // eslint-disable-next-line prefer-rest-params
+        window.dataLayer.push(arguments);
+    };
     window.gtag("js", new Date());
-    window.gtag("config", gaId, {cookie_path: baseURL});
+    window.gtag("config", gaId, { cookie_path: baseURL });
 
     const script = document.createElement("script");
     script.async = true;
@@ -26,15 +28,18 @@ const loadGA = (): void => {
 };
 
 const clearGACookies = (): void => {
-    document.cookie.split("; ")
-    .map(item => item.split("=")[0] ?? "")
-    .filter(item => item.startsWith("_ga"))
-    .forEach(item => {
-        document.cookie = `${item}=; max-age=0; path=${baseURL}; domain=${location.hostname}`;
-    });
+    document.cookie
+        .split("; ")
+        .map((item) => item.split("=")[0] ?? "")
+        .filter((item) => item.startsWith("_ga"))
+        .forEach((item) => {
+            document.cookie = `${item}=; max-age=0; path=${baseURL}; domain=${location.hostname}`;
+        });
 };
 
-const setConsentBox = (isOpen: boolean): void => {consentBox.classList.toggle("d-none", !isOpen)};
+const setConsentBox = (isOpen: boolean): void => {
+    consentBox.classList.toggle("d-none", !isOpen);
+};
 
 const setConsentPanel = (isOpen: boolean): void => {
     consentMain.classList.toggle("d-none", isOpen);
@@ -48,32 +53,32 @@ const saveConsent = (value: Consent): void => {
     setConsentBox(false);
 
     if (value === "granted" && prev !== "granted") loadGA();
-    else if (value === "denied" && prev === "granted"){
+    else if (value === "denied" && prev === "granted") {
         clearGACookies();
         location.reload();
     }
 };
 
-if (import.meta.env.PROD && gaId){
+if (import.meta.env.PROD && gaId) {
     const consent = localStorage.getItem(consentKey);
 
     if (consent === "granted") loadGA();
     else if (consent === null) setConsentBox(true);
 
-    consentBox.addEventListener("click", e => {
+    consentBox.addEventListener("click", (e) => {
         if (!(e.target instanceof Element)) return;
         const btn = e.target.closest<HTMLElement>("[data-consent]");
         if (!btn) return;
 
         const action = btn.dataset.consent;
 
-        switch (action){
+        switch (action) {
             case "setting":
                 setConsentPanel(true);
                 break;
 
             case "save":
-                saveConsent(analyticsCheck.checked? "granted": "denied");
+                saveConsent(analyticsCheck.checked ? "granted" : "denied");
                 break;
 
             case "granted":

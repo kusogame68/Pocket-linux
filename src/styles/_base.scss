@@ -1,15 +1,18 @@
 @use "variables" as *;
 
-*, *::before, *::after{
+*,
+*::before,
+*::after {
     box-sizing: border-box;
 }
 
-body{
+body {
     font-family: $font-family;
     color: $text-color;
 }
 
-button, input{
+button,
+input {
     font: inherit;
     color: inherit;
     line-height: $line-height-base;

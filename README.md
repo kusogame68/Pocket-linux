@@ -14,23 +14,25 @@ Running a VM on my computer is sometimes so slow that it barely even starts. For
 
 ## Features
 
-* **No Install, No VM:** Open the page and a real Alpine Linux boots inside the browser.
-* **Pure Frontend:** Everything runs on the client.
-* **Reset on Refresh:** Reloading the page resets the whole system.
-* **Cookie Consent:** Accept / reject / settings banner; analytics only loads after the visitor opts in.
+- **No Install, No VM:** Open the page and a real Alpine Linux boots inside the browser.
+- **Pure Frontend:** Everything runs on the client.
+- **Reset on Refresh:** Reloading the page resets the whole system.
+- **Cookie Consent:** Accept / reject / settings banner; analytics only loads after the visitor opts in.
 
 ---
 
 ## Tech Stack
 
-* **v86**
-* **xterm.js**
-* **Alpine Linux 3.24**
-* **SeaBIOS**
-* **TypeScript**
-* **ESLint**
-* **Vite**
-* **Sass**
+- **v86**
+- **xterm.js**
+- **Alpine Linux 3.24**
+- **SeaBIOS**
+- **TypeScript**
+- **ESLint**
+- **oxlint**
+- **Prettier**
+- **Vite**
+- **Sass**
 
 ---
 
@@ -45,8 +47,8 @@ cd Pocket-linux
 
 ### 2. Prerequisites
 
-* **Node.js 24.18.0**
-* **pnpm**
+- **Node.js 24.18.0**
+- **pnpm**
 
 This project uses [fnm](https://github.com/Schniz/fnm) to manage Node.js and [Corepack](https://github.com/nodejs/corepack) to provide the exact pnpm version.
 
@@ -109,6 +111,10 @@ Booting takes about 30 ~ 60 seconds. When `localhost login:` appears, log in as 
 
 ```
 Pocket-linux/
+├── .vscode/
+│   ├── extensions.json
+│   └── settings.json
+│
 ├── pages/
 │   └── index.html
 │
@@ -140,17 +146,21 @@ Pocket-linux/
 │   │
 │   └── main.ts
 │
+├── .editorconfig
 ├── .env.production
 ├── .gitattributes
 ├── .gitignore
 ├── .node-version
+├── .oxlintrc.json
+├── .prettierignore
+├── .prettierrc.json
+├── env.d.ts
 ├── eslint.config.ts
 ├── package.json
 ├── pnpm-lock.yaml
 ├── pnpm-workspace.yaml
 ├── tsconfig.json
 ├── tsconfig.app.json
-├── tsconfig.base.json
 ├── tsconfig.node.json
 └── vite.config.ts
 ```
@@ -180,15 +190,15 @@ Alpine's virt ISO enables the serial console by default, so its shell runs on `t
 
 ## Limitations
 
-* **32-bit only:** v86 doesn't support 64-bit kernels, so only distributions with an i386 / x86 build can run.
-* **No network:** The guest has no internet access, so `apk add` can't install new packages.
-* **Not persistent:** All files are lost on page reload.
-* **Slower than native:** It's an emulator. Fine for practicing commands, not for heavy work.
+- **32-bit only:** v86 doesn't support 64-bit kernels, so only distributions with an i386 / x86 build can run.
+- **No network:** The guest has no internet access, so `apk add` can't install new packages.
+- **Not persistent:** All files are lost on page reload.
+- **Slower than native:** It's an emulator. Fine for practicing commands, not for heavy work.
 
 ---
 
 ## References
 
-* [v86](https://github.com/copy/v86) - x86 emulator, also the source of the SeaBIOS binaries.
-* [xterm.js](https://xtermjs.org/) - Terminal frontend.
-* [Alpine Linux Downloads](https://alpinelinux.org/downloads/) - Source of the x86 virt ISO.
+- [v86](https://github.com/copy/v86) - x86 emulator, also the source of the SeaBIOS binaries.
+- [xterm.js](https://xtermjs.org/) - Terminal frontend.
+- [Alpine Linux Downloads](https://alpinelinux.org/downloads/) - Source of the x86 virt ISO.

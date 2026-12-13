@@ -1,15 +1,15 @@
-import {defineConfig, type Plugin} from "vite";
+import { defineConfig, type Plugin } from "vite";
+import { fileURLToPath, URL } from "node:url";
 
 const moveOutputPlugin = (): Plugin => {
     return {
         name: "move-output",
         enforce: "post",
         apply: "build",
-        generateBundle(_options, bundle): void{
-            Object.keys(bundle).forEach(fileName => {
-                const output = bundle[fileName];
-                if (output && fileName.startsWith("pages/"))
-                    output.fileName = fileName.slice("pages/".length);
+        generateBundle(_options, bundle): void {
+            Object.values(bundle).forEach((output) => {
+                if (output.fileName.startsWith("pages/"))
+                    output.fileName = output.fileName.slice("pages/".length);
             });
         },
     };
@@ -17,9 +17,7 @@ const moveOutputPlugin = (): Plugin => {
 
 export default defineConfig({
     base: "/Pocket-linux/",
-    plugins: [
-        moveOutputPlugin()
-    ],
+    plugins: [moveOutputPlugin()],
     server: {
         open: "pages/index.html",
     },
@@ -27,11 +25,11 @@ export default defineConfig({
         chunkSizeWarningLimit: 1000,
         rolldownOptions: {
             input: "pages/index.html",
-            output: {
-                entryFileNames: "assets/all.js",
-                assetFileNames: asset =>
-                    asset.names[0]?.endsWith(".css")? "assets/all.css": "assets/[name]-[hash][extname]",
-            },
+        },
+    },
+    resolve: {
+        alias: {
+            "@": fileURLToPath(new URL("./src", import.meta.url)),
         },
     },
 });

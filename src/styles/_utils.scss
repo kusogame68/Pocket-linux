@@ -1,6 +1,6 @@
 @use "variables" as *;
 
-.container{
+.container {
     width: 100%;
     max-width: 1320px;
     margin: 0 auto;
@@ -8,96 +8,96 @@
     padding-right: $spacing-2;
 }
 
-@media (max-width: 767px){
-    .container{
-        padding-left: $spacing-2 * .5;
-        padding-right: $spacing-2 * .5;
+@media (max-width: 767px) {
+    .container {
+        padding-left: $spacing-2 * 0.5;
+        padding-right: $spacing-2 * 0.5;
     }
 }
 
-.lh-base{
+.lh-base {
     line-height: $line-height-base;
 }
 
-.position-absolute{
+.position-absolute {
     position: absolute;
 }
 
-.position-fixed{
+.position-fixed {
     position: fixed;
 }
 
-.z-1{
+.z-1 {
     z-index: 1;
 }
 
-.flex-column{
+.flex-column {
     flex-direction: column;
 }
 
-.d-flex{
+.d-flex {
     display: flex;
 }
 
-.d-none{
+.d-none {
     display: none;
 }
 
-.justify-content-center{
+.justify-content-center {
     justify-content: center;
 }
 
-.align-items-center{
+.align-items-center {
     align-items: center;
 }
 
-.min-vh-100{
+.min-vh-100 {
     min-height: 100vh;
 }
 
-.bg-color{
+.bg-color {
     background-color: $bg-color;
 }
 
-.gap-1{
+.gap-1 {
     gap: $spacing-1;
 }
 
-.gap-2{
+.gap-2 {
     gap: $spacing-2;
 }
 
-.gap-3{
+.gap-3 {
     gap: $spacing-3;
 }
 
-.p-3{
+.p-3 {
     padding: $spacing-3;
 }
 
-.p-5{
+.p-5 {
     padding: $spacing-5;
 }
 
-.py-1{
+.py-1 {
     padding-top: $spacing-1;
     padding-bottom: $spacing-1;
 }
 
-.px-3{
+.px-3 {
     padding-left: $spacing-3;
     padding-right: $spacing-3;
 }
 
-.rounded-1{
+.rounded-1 {
     border-radius: $radius-sm;
 }
 
-.rounded-2{
+.rounded-2 {
     border-radius: $radius-md;
 }
 
-.visually-hidden{
+.visually-hidden {
     width: 1px;
     height: 1px;
     margin: -1px;
@@ -106,25 +106,25 @@
     white-space: nowrap;
 }
 
-@media (max-width: 767px){
-    .flex-md-column{
+@media (max-width: 767px) {
+    .flex-md-column {
         flex-direction: column;
     }
 
-    .gap-md-1{
+    .gap-md-1 {
         gap: $spacing-1;
     }
 
-    .p-md-3{
+    .p-md-3 {
         padding: $spacing-3;
     }
 
-    .px-md-2{
+    .px-md-2 {
         padding-left: $spacing-2;
         padding-right: $spacing-2;
     }
 
-    .text-md-sm{
-        font-size: .875rem;
+    .text-md-sm {
+        font-size: 0.875rem;
     }
 }
