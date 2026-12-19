@@ -131,7 +131,7 @@ Pocket-linux/
 │   └── sitemap.xml
 │
 ├── src/
-│   ├── scripts/
+│   ├── modules/
 │   │   ├── consent.ts
 │   │   └── console.ts
 │   │
