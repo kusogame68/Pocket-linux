@@ -1,8 +1,8 @@
 import "@xterm/xterm/css/xterm.css";
 import "./styles/all.scss";
 
-import "./scripts/console.ts";
-import "./scripts/consent.ts";
+import "./modules/console.ts";
+import "./modules/consent.ts";
 
 declare global {
     interface Window {

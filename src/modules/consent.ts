@@ -3,6 +3,7 @@ type Consent = "granted" | "denied";
 const gaId: string = import.meta.env.VITE_GA_ID ?? "";
 const baseURL = import.meta.env.BASE_URL;
 const consentKey = "gaConsent";
+const consentMaxAge = 60 * 60 * 24 * 7;
 const consentBox = document.querySelector<HTMLElement>(".js-consent");
 const consentMain = document.querySelector<HTMLElement>(".js-consent-main");
 const consentPanel = document.querySelector<HTMLElement>(".js-consent-panel");
@@ -19,12 +20,21 @@ const loadGA = (): void => {
         window.dataLayer.push(arguments);
     };
     window.gtag("js", new Date());
-    window.gtag("config", gaId, { cookie_path: baseURL });
+    window.gtag("config", gaId);
 
     const script = document.createElement("script");
     script.async = true;
     script.src = `https://www.googletagmanager.com/gtag/js?id=${gaId}`;
     document.head.append(script);
+};
+
+const setCookie = (name: string, value: string, maxAge: number): void => {
+    document.cookie = `${name}=${encodeURIComponent(value)}; max-age=${maxAge}; path=${baseURL}; SameSite=Lax; Secure`;
+};
+
+const getCookie = (name: string): string | null => {
+    const item = document.cookie.split("; ").find((c) => c.startsWith(`${name}=`));
+    return item ? decodeURIComponent(item.slice(name.length + 1)) : null;
 };
 
 const clearGACookies = (): void => {
@@ -33,7 +43,7 @@ const clearGACookies = (): void => {
         .map((item) => item.split("=")[0] ?? "")
         .filter((item) => item.startsWith("_ga"))
         .forEach((item) => {
-            document.cookie = `${item}=; max-age=0; path=${baseURL}; domain=${location.hostname}`;
+            document.cookie = `${item}=; max-age=0; path=/; domain=${location.hostname}`;
         });
 };
 
@@ -47,23 +57,21 @@ const setConsentPanel = (isOpen: boolean): void => {
 };
 
 const saveConsent = (value: Consent): void => {
-    const prev = localStorage.getItem(consentKey);
-
-    localStorage.setItem(consentKey, value);
+    setCookie(consentKey, value, consentMaxAge);
     setConsentBox(false);
 
-    if (value === "granted" && prev !== "granted") loadGA();
-    else if (value === "denied" && prev === "granted") {
-        clearGACookies();
-        location.reload();
-    }
+    if (value === "granted") loadGA();
+    else clearGACookies();
 };
 
 if (import.meta.env.PROD && gaId) {
-    const consent = localStorage.getItem(consentKey);
+    const consent = getCookie(consentKey);
 
     if (consent === "granted") loadGA();
-    else if (consent === null) setConsentBox(true);
+    else {
+        clearGACookies();
+        if (consent === null) setConsentBox(true);
+    }
 
     consentBox.addEventListener("click", (e) => {
         if (!(e.target instanceof Element)) return;

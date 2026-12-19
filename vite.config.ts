@@ -15,8 +15,8 @@ const moveOutputPlugin = (): Plugin => {
     };
 };
 
-export default defineConfig({
-    base: "/Pocket-linux/",
+export default defineConfig(({ mode }) => ({
+    base: mode === "production" ? "/Pocket-linux/" : "/",
     plugins: [moveOutputPlugin()],
     server: {
         open: "pages/index.html",
@@ -32,4 +32,4 @@ export default defineConfig({
             "@": fileURLToPath(new URL("./src", import.meta.url)),
         },
     },
-});
+}));
